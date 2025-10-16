@@ -6,7 +6,7 @@ function App() {
   return (
     <div>
       <p>lets start</p>
-      <ExpenseItem/>
+      <ExpenseItem title={'Insurense'} expenseAmount={100.65} dateExpense = {new Date(2025,10,16)}/>
     </div>
   );
 }
