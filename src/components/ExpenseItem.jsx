@@ -1,8 +1,14 @@
+import './ExpenseItem.css'
+
 function ExpenseItem(){
 
     return (
-        <div>
-            <h2>Hello</h2>
+        <div className='expense-item'>
+            <div>16-10-2025</div>
+            <div className='expense-item__description'>
+            <h2>Insureanse</h2>
+            <div className='expense-item__price'>100.2</div>
+            </div>
         </div>
     );
 
