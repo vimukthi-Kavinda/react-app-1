@@ -1,5 +1,5 @@
 import './App.css'
-import ExpenseItem from './components/ExpenseItem';
+import Expenses from './components/Expenses';
 
 function App() {
 
@@ -25,14 +25,7 @@ function App() {
 
 
   return (
-    <div>
-      <p>lets start</p>
-      <ExpenseItem title={expenses[0].title} expenseAmount={expenses[0].amount} dateExpense = {expenses[0].dateExpense}/>
-      <ExpenseItem title={expenses[1].title} expenseAmount={expenses[1].amount} dateExpense = {expenses[1].dateExpense}/>
-      <ExpenseItem title={expenses[2].title} expenseAmount={expenses[2].amount} dateExpense = {expenses[2].dateExpense}/>
-      <ExpenseItem title={expenses[3].title} expenseAmount={expenses[3].amount} dateExpense = {expenses[3].dateExpense}/>
-
-    </div>
+    <Expenses expenses={expenses}></Expenses>
   );
 }
 
