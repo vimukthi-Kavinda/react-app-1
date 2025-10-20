@@ -14,7 +14,7 @@ function ExpenseItem(props){
         console.log(title)
     };
 
-    //now on <h2>{title}</h2> - because we fetch value from useState
+    //now on <h2>{title}</h2> - because we fetch value from useStatev- we set use state title variable in component -  then that variable is managed by react state
 
     return (
         <Card className='expense-item'>

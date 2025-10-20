@@ -1,5 +1,6 @@
 import './App.css'
 import Expenses from './components/Expenses';
+import NewExpense from './components/NewExpense'
 
 function App() {
 
@@ -25,7 +26,10 @@ function App() {
 
 
   return (
+    <div>
+    <NewExpense></NewExpense>
     <Expenses expenses={expenses}></Expenses>
+    </div>
   );
 }
 
