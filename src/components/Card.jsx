@@ -10,7 +10,7 @@ function Card(props){
     //there fore
     const styleing = 'card '+props.className; //adding component card stylings and that Card wrappers appling additional stylings
     //ex : <Card className='expense-item'> 
-    return (<div className={styleing}>{props.childern}</div>);
+    return (<div className={styleing}>{props.children}</div>);
 
 
 }
