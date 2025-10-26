@@ -3,28 +3,56 @@
  
  const ExpenseForm = ()=>{
 
-    const[enteredTitle,setEnterenTitle] = useState('');//for first time rendering its empty string 
+    // const[enteredTitle,setEnterenTitle] = useState('');//for first time rendering its empty string 
 
-    const[enteredAmount,setEnterenAmount] = useState('');//for first time rendering its empty string 
+    // const[enteredAmount,setEnterenAmount] = useState('');//for first time rendering its empty string 
 
-    const[enteredDate,setEnterenDate] = useState('');//for first time rendering its empty string 
+    // const[enteredDate,setEnterenDate] = useState('');//for first time rendering its empty string 
+
+
+    //instead of above use one use state and split variables and
+    //use one set method to set state vars
+
+    const[userInput,setUserInput] =useState({
+        enteredTitle:'',
+        enteredAmount:'',
+        enteredDate:''
+    });
+    //setUserInput is the common method use to set defined state vars
+    //userInput use to access all these defoned state vars
+
+
+
+
+
 
     //still we dont use, state variables - only set(update) those on events
 
 
     //event handler sgould be inside component
     const titleOnchangeEventHandler = (event)=>{ //sincethis is an event handler got event param
-        //event.target.value - gives that perticular events origin field's current value
-            setEnterenTitle(event.target.value);
+            setUserInput({
+                 ...userInput, 
+                enteredTitle:event.target.value
+            });
     };
 
      const amountOnchangeEventHandler = (event)=>{
-        setEnterenAmount(event.target.value);
+        setUserInput(
+            {
+                ...userInput, //spread usestates key valeues in this ..# but ...userInput might refer to the same old state.
+                enteredAmount:event.target.value// but override enteredTitle key with this value
+            });
     };
 
+
+    //using oervious tste with arrow function -> BEST practice **********************
      const dateOnchangeEventHandler = (event)=>{ 
         
-            setEnterenDate(event.target.value);
+             setUserInput((prevState)=>{
+                return {...prevState, //prevState represents the latest state value (even if multiple updates were queued)
+                enteredDate:event.target.value};
+            });
     };
 
 
