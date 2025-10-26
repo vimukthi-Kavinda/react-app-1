@@ -39,10 +39,10 @@
     };
 
      const amountOnchangeEventHandler = (event)=>{
-        setUserInput(
+        setUserInput((prevStat)=>
             {
-                ...userInput, //spread usestates key valeues in this ..# but ...userInput might refer to the same old state.
-                enteredAmount:event.target.value// but override enteredTitle key with this value
+                return {...prevStat, //spread prevStat key valeues in this ..# but ...prevStat might refer to the same old state.
+                enteredAmount:event.target.value}// but override enteredAmount key with this value
             });
     };
 
@@ -57,8 +57,18 @@
     };
 
 
+    const submitHandler = (event)=>{
+        event.preventDefault();//stop sending request on form submit - so wont refersh the page
 
-    return(<form>
+        //access state set data on submit button click - access through userInput
+        const data = {title:userInput.enteredTitle,date:new Date(userInput.enteredDate)
+            ,amount:userInput.enteredAmount};
+            console.log(data);
+
+    };
+
+
+    return(<form onSubmit={submitHandler}>
          <div className='new-expense__controls'>
             <div className='new-expense__control'>
                 <label>Title</label>
