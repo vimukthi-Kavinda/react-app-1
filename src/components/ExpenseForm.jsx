@@ -1,11 +1,19 @@
  import './ExpenseForm.css'
  
  const ExpenseForm = ()=>{
+
+    const txtOnchangeEventHandler = (event)=>{ //sincethis is an event handler got event param
+        //event.target.value - gives that perticular events origin field's current value
+            console.log(event.target.value);
+    };
+
+
+
     return(<form>
          <div className='new-expense__controls'>
             <div className='new-expense__control'>
                 <label>Title</label>
-                <input type='text'></input>
+                <input type='text' onChange={txtOnchangeEventHandler}></input>
             </div>
              <div className='new-expense__control'>
                 <label>Amount</label>
