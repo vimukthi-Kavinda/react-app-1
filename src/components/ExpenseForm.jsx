@@ -63,6 +63,12 @@
         //access state set data on submit button click - access through userInput
         const data = {title:userInput.enteredTitle,date:new Date(userInput.enteredDate)
             ,amount:userInput.enteredAmount};
+            setUserInput(()=>{
+                return {
+                    enteredAmount:'',
+                    enteredTitle:'',
+                enteredDate:''};
+            })
             console.log(data);
 
     };
@@ -72,15 +78,15 @@
          <div className='new-expense__controls'>
             <div className='new-expense__control'>
                 <label>Title</label>
-                <input type='text' onChange={titleOnchangeEventHandler}></input>
+                <input type='text' value={userInput.enteredTitle} onChange={titleOnchangeEventHandler}></input>
             </div>
              <div className='new-expense__control'>
                 <label>Amount</label>
-                <input type='number' onChange={amountOnchangeEventHandler}></input>
+                <input type='number'  value={userInput.enteredAmount} onChange={amountOnchangeEventHandler}></input>
             </div>
             <div className='new-expense__control'>
                 <label>Date</label>
-                <input type='date' onChange={dateOnchangeEventHandler}></input>
+                <input type='date' value={userInput.enteredDate} onChange={dateOnchangeEventHandler}></input>
             </div>
          </div>
          <div className='new-expense__actions'>
