@@ -31,9 +31,10 @@
 
     //event handler sgould be inside component
     const titleOnchangeEventHandler = (event)=>{ //sincethis is an event handler got event param
-            setUserInput({
-                 ...userInput, 
+            setUserInput((prevState)=>{
+                 return {...prevState, 
                 enteredTitle:event.target.value
+                 }
             });
     };
 
