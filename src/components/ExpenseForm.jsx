@@ -2,6 +2,7 @@
  
  const ExpenseForm = ()=>{
 
+    //event handler sgould be inside component
     const txtOnchangeEventHandler = (event)=>{ //sincethis is an event handler got event param
         //event.target.value - gives that perticular events origin field's current value
             console.log(event.target.value);
