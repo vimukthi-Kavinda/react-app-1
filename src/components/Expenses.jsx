@@ -23,6 +23,7 @@ return(
       <ExpensesFilter selected={filterYear} onChangeYear={onYearChangeHandler}></ExpensesFilter>
 
     {
+      filteredExpenses.length === 0 ?<p>No expenses found for selected year {filterYear}.</p>:
      filteredExpenses.map(expense=><ExpenseItem key={expense.id} title={expense.title} expenseAmount={expense.amount} dateExpense = {expense.date}/>)
     }
     </Card>);
