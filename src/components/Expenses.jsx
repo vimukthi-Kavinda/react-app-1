@@ -3,6 +3,7 @@ import ExpenseItem from './ExpenseItem';
 import Card from './Card';
 import { useState } from 'react';
 import ExpensesFilter from './ExpenseFilter';
+import ExpenseList  from './ExpenseList';
 
 function Expenses(props){ 
 
@@ -22,10 +23,7 @@ return(
     <Card className='expenses'>
       <ExpensesFilter selected={filterYear} onChangeYear={onYearChangeHandler}></ExpensesFilter>
 
-    {
-      filteredExpenses.length === 0 ?<p>No expenses found for selected year {filterYear}.</p>:
-     filteredExpenses.map(expense=><ExpenseItem key={expense.id} title={expense.title} expenseAmount={expense.amount} dateExpense = {expense.date}/>)
-    }
+    <ExpenseList listExpenses = {filteredExpenses} setYear = {filterYear}></ExpenseList>
     </Card>);
     
 }
