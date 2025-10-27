@@ -1,13 +1,14 @@
 import './NewExpense.css'
 import ExpenseForm from './ExpenseForm';
-function NewExpense(){
+function NewExpense(props){
 
     const expenseFormSubmitHandler = (submittedData) =>{
         const alteredSubmittedData = {
             ...submittedData,
             id:Math.random().toString()
         };
-        console.log(alteredSubmittedData);
+        //console.log(alteredSubmittedData);
+        props.onNewExpenseArrive(alteredSubmittedData);
     };
 
     //child to parent data pass

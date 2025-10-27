@@ -24,10 +24,14 @@ function App() {
   ];
 
 
+  const newExpenseHandler=(newExpenseData)=>{
+    console.log("From App.js")
+    console.log(newExpenseData);
+  }
 
   return (
     <div>
-    <NewExpense></NewExpense>
+    <NewExpense onNewExpenseArrive = {newExpenseHandler}></NewExpense>
     <Expenses expenses={expenses}></Expenses>
     </div>
   );
