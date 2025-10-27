@@ -1,7 +1,7 @@
  import './ExpenseForm.css'
  import { useState } from 'react';
  
- const ExpenseForm = ()=>{
+ const ExpenseForm = (props)=>{
 
     // const[enteredTitle,setEnterenTitle] = useState('');//for first time rendering its empty string 
 
@@ -63,13 +63,17 @@
         //access state set data on submit button click - access through userInput
         const data = {title:userInput.enteredTitle,date:new Date(userInput.enteredDate)
             ,amount:userInput.enteredAmount};
+
             setUserInput(()=>{
                 return {
                     enteredAmount:'',
                     enteredTitle:'',
                 enteredDate:''};
-            })
-            console.log(data);
+            });
+
+
+            //console.log(data);
+            props.onSaveOnExpenseForm(data);//setting parent prop - with data
 
     };
 
