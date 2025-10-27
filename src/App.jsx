@@ -29,6 +29,7 @@ function App() {
     console.log(newExpenseData);
   }
 
+  //we can now pass this newExpenseData to another component - go upward component tree till u meet the component need to pass data
   return (
     <div>
     <NewExpense onNewExpenseArrive = {newExpenseHandler}></NewExpense>

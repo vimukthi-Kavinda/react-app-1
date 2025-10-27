@@ -5,13 +5,14 @@ import Card from './Card';
 function Expenses(props){ 
 
     //shell component - card
+    //inside JSX expression block map list data to ExpenseItems
+    //JSX expression block - execute this one statement in {} and use its value here
 return(
     <Card className='expenses'>
-      <ExpenseItem title={props.expenses[0].title} expenseAmount={props.expenses[0].amount} dateExpense = {props.expenses[0].dateExpense}/>
-      <ExpenseItem title={props.expenses[1].title} expenseAmount={props.expenses[1].amount} dateExpense = {props.expenses[1].dateExpense}/>
-      <ExpenseItem title={props.expenses[2].title} expenseAmount={props.expenses[2].amount} dateExpense = {props.expenses[2].dateExpense}/>
-      <ExpenseItem title={props.expenses[3].title} expenseAmount={props.expenses[3].amount} dateExpense = {props.expenses[3].dateExpense}/>
 
+    {
+     props.expenses.map(expense=><ExpenseItem title={expense.title} expenseAmount={expense.amount} dateExpense = {expense.dateExpense}/>)
+    }
     </Card>);
     
 }
