@@ -4,6 +4,7 @@ import Card from './Card';
 import { useState } from 'react';
 import ExpensesFilter from './ExpenseFilter';
 import ExpenseList  from './ExpenseList';
+import ExpenseChart from './Chart/ExpenseChart';
 
 function Expenses(props){ 
 
@@ -23,6 +24,7 @@ return(
     <Card className='expenses'>
       <ExpensesFilter selected={filterYear} onChangeYear={onYearChangeHandler}></ExpensesFilter>
 
+<ExpenseChart expenses={filteredExpenses}></ExpenseChart>
     <ExpenseList listExpenses = {filteredExpenses} setYear = {filterYear}></ExpenseList>
     </Card>);
     

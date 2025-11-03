@@ -3,7 +3,7 @@ import './ChartBar.css'
 const ChartBar = (props)=>{
 
     //calculate fill height base on props of ChartBar
-    let barFillHeight =props.max>0?Math.round((props.value/props.maxValue)*100)+'%':'0%';
+    let barFillHeight =props.max>0?Math.round((props.value/props.max)*100)+'%':'0%';
     
 
     //set calculated barFillHeight as a dynamic css style object
